@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>My Finance</title>
+  
+<!-- Свързваме файла с дизайна -->
+  
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<!-- Горна част: името на приложението -->
+  
+<header class="header">
+    
+<h1>My <span>Finance</span></h1>
+    
+<p>Твоите пари на едно място</p>
+  
+</header>
+  
+<main class="container">
+    
+<!-- Общ баланс -->
+    
+<section class="card balance-card">
+      
+<h2>Общ баланс</h2>
+      
+<p class="balance" id="balance">0,00 €</p>
+    
+</section>
+    
+<!-- Приходи и разходи -->
+    
+<div class="summary">
+      
+<section class="card">
+        
+<h2>Приходи</h2>
+        
+<p class="amount income" id="income">0,00 €</p>
+      
+</section>
+      
+<section class="card">
+        
+<h2>Разходи</h2>
+        
+<p class="amount expense" id="expense">0,00 €</p>
+      
+</section>
+    
+</div>
+    
+<!-- Форма за нова транзакция -->
+    
+<section class="card">
+      
+<h2>Нова транзакция</h2>
+      
+<form class="form" id="form">
+        
+<div class="field">
+          
+<label for="description">Описание</label>
+          
+<input type="text" id="description" placeholder="Например: Кафе" maxlength="40" autocomplete="off">
+        
+</div>
+        
+<div class="field">
+          
+<label for="amount">Сума в евро</label>
+          <div class="field">
+  <label for="category">Категория</label>
+  <select id="category">
+    <option value="food">Храна</option>
+    <option value="transport">Транспорт</option>
+    <option value="bills">Сметки</option>
+    <option value="salary">Заплата</option>
+    <option value="other">Други</option>
+  </select>
+</div>
+<input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01">
+        
+</div>
+        
+<button type="button" class="button button-income" id="add-income">+ Добави приход</button>
+        
+<button type="button" class="button button-expense" id="add-expense">− Добави разход</button>
+      
+</form>
+      
+<!-- Тук JavaScript показва съобщение, ако нещо не е попълнено -->
+      
+<p class="message" id="message" role="alert"></p>
+    
+</section>
+    
+<!-- Списък с транзакции: JavaScript го попълва -->
+    
+<section class="card">
+      
+<h2>Последни транзакции</h2>
+      
+<ul class="list" id="list"></ul>
+    
+</section>
+  
+</main>
+  
+<!-- Свързваме файла с логиката -->
+ <div class="modal" id="delete-modal">
+  <div class="modal-content">
+    <h2>Изтриване на транзакция</h2>
+    <p>Сигурен ли си, че искаш да изтриеш тази транзакция?</p>
+
+    <button id="confirm-delete">Да, изтрий</button>
+    <button id="cancel-delete">Отказ</button>
+  </div>
+</div> 
+<script src="script.js"></script>
+</body>
+</html>

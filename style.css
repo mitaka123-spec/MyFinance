@@ -1,0 +1,299 @@
+/* Цветовете на приложението. Смени ги тук и ще се сменят навсякъде. */
+:root {
+  --background: #0a1628;
+  --card: #12233d;
+  --border: #24395a;
+  --text: #f1f5f9;
+  --muted: #9fb3cc;
+  --blue: #38bdf8;
+  --blue-dark: #1d4ed8;
+  --green: #4ade80;
+  --red: #fb7185;
+}
+
+/* Размерът на всеки елемент включва и вътрешното му разстояние */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Цялата страница */
+body {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Горна част */
+.header {
+  max-width: 800px;
+  margin: 0 auto 24px;
+}
+
+.header h1 {
+  font-size: 30px;
+}
+
+.header span {
+  color: var(--blue);
+}
+
+.header p {
+  color: var(--muted);
+}
+
+/* Подрежда всички карти една под друга */
+.container {
+  display: grid;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Общ вид на всяка карта */
+.card {
+  min-width: 0;
+  padding: 20px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.card h2 {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Картата с общия баланс */
+.balance-card {
+  padding: 28px 20px;
+  background: linear-gradient(135deg, #1d4ed8, #0c4a7d);
+  border: none;
+}
+
+.balance-card h2 {
+  color: #dbeafe;
+}
+
+.balance {
+  font-size: 44px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Приходи и разходи: две равни колони */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.amount {
+  font-size: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.income {
+  color: var(--green);
+}
+
+.expense {
+  color: var(--red);
+}
+
+/* Форма */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+}
+
+/* Син контур около полето или бутона, който използваме */
+.field input:focus,
+.button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Бутони */
+.button {
+  padding: 13px;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-income {
+  background-color: var(--blue-dark);
+}
+
+.button-expense {
+  background-color: transparent;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Когато мишката е върху бутона */
+.button:hover {
+  filter: brightness(1.2);
+}
+
+/* Съобщение за грешка */
+.message {
+  color: var(--red);
+  font-size: 14px;
+}
+
+.message:not(:empty) {
+  margin-top: 12px;
+}
+
+/* Списък с транзакции */
+.list {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.item-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.item-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Правила само за малки екрани, например телефон */
+@media (max-width: 600px) {
+  .balance {
+    font-size: 36px;
+  }
+
+  .amount {
+    font-size: 20px;
+  }
+
+  .summary {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  /* Полетата и бутоните застават едно под друго */
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+/* Прозорец за потвърждение */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #14243d;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #2b4263;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.modal-content p {
+  color: #b7c8df;
+  margin-bottom: 24px;
+}
+
+.modal-content button {
+  padding: 12px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#confirm-delete {
+  background: #e34b5b;
+  color: white;
+}
+
+#cancel-delete {
+  background: #263d5d;
+  color: white;
+}
+/* Бутон за изтриване на транзакция */
+.delete-button {
+  background: #e34b5b;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.delete-button:hover {
+  background: #c93648;
+}
