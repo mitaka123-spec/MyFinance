@@ -25,15 +25,59 @@
 </header>
   
 <main class="container">
-    
+  <!-- Основно меню и профил -->
+<div class="menu-with-profile">
+
+  <div class="profile-area">
+    <div class="profile-avatar" id="profile-avatar">?</div>
+
+    <div class="profile-info">
+      <span id="profile-name">Моят профил</span>
+      <button type="button" id="edit-profile-button">
+        Промени име
+      </button>
+    </div>
+  </div>
+
+  <nav class="main-menu">
+  <button class="menu-button active" data-page="home">Начало</button>
+  <button class="menu-button" data-page="cards">Карти</button>
+  <button class="menu-button" data-page="statistics">Статистика</button>
+  <button class="menu-button" data-page="settings">Настройки</button>
+</nav>
+</div>
+    <section class="page-section active" id="page-home">
 <!-- Общ баланс -->
     
 <section class="card balance-card">
       
 <h2>Общ баланс</h2>
-      
+
 <p class="balance" id="balance">0,00 €</p>
-    
+
+<div class="field">
+  
+<div class="field">
+  <label for="starting-balance-input">Задай начален баланс (€)</label>
+
+  <input
+    type="number"
+    id="starting-balance-input"
+    placeholder="Например: 1000"
+    min="0"
+    step="0.01"
+  >
+
+  <button type="button" id="save-starting-balance">
+    Запази началния баланс
+  </button>
+
+  <p class="balance-note">
+    Можеш да променяш началния баланс по всяко време.
+  </p>
+</div>
+</div>
+
 </section>
     
 <!-- Приходи и разходи -->
@@ -108,11 +152,240 @@
 <section class="card">
       
 <h2>Последни транзакции</h2>
-      
+<div class="filters">
+  <button class="filter-button active" data-filter="all">Всички</button>
+  <button class="filter-button" data-filter="income">Приходи</button>
+  <button class="filter-button" data-filter="expense">Разходи</button>
+</div>      
 <ul class="list" id="list"></ul>
     
 </section>
-  
+  </section>
+ <!-- Раздел Карти -->
+<section class="page-section" id="page-cards">
+
+  <div class="card">
+    <h2>Моите карти</h2>
+    <p>Създай свои виртуални карти за управление на парите.</p>
+
+    <form id="card-form" class="form">
+
+      <div class="field">
+        <label for="card-name">Име на картата</label>
+        <input
+          type="text"
+          id="card-name"
+          placeholder="Например: Спестявания"
+          maxlength="25"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="card-balance">Начална сума (€)</label>
+        <input
+          type="number"
+          id="card-balance"
+          placeholder="500"
+          min="0"
+          step="0.01"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="card-color">Цвят на картата</label>
+        <select id="card-color">
+          <option value="green">Зелена</option>
+          <option value="blue">Синя</option>
+          <option value="purple">Лилава</option>
+          <option value="black">Черна</option>
+        </select>
+      </div>
+
+      <button type="submit">+ Добави карта</button>
+
+    </form>
+  </div>
+
+  <div class="card cards-total">
+  <h2>Общо във виртуалните карти</h2>
+  <p id="cards-total">0,00 €</p>
+</div>
+
+<div class="cards-grid" id="cards-list"></div>
+</section>
+<!-- Прозорец за потвърждение на изтриване на карта -->
+<div class="modal" id="delete-card-modal">
+  <div class="modal-content">
+    <h2>Изтриване на карта</h2>
+
+    <p>Сигурен ли си, че искаш да изтриеш тази карта?</p>
+
+    <button type="button" id="confirm-card-delete">
+      Да, изтрий
+    </button>
+
+    <button type="button" id="cancel-card-delete">
+      Отказ
+    </button>
+  </div>
+</div>
+<!-- Прозорец за редактиране на карта -->
+<div class="modal" id="edit-card-modal">
+  <div class="modal-content">
+    <h2>Редактиране на карта</h2>
+
+    <label for="edit-card-name">Име на картата</label>
+    <input type="text" id="edit-card-name">
+
+    <label for="edit-card-balance">Баланс (€)</label>
+    <input type="number" id="edit-card-balance" min="0" step="0.01">
+
+    <button type="button" id="save-card-edit">
+      Запази промените
+    </button>
+
+    <button type="button" id="cancel-card-edit">
+      Отказ
+    </button>
+  </div>
+</div>
+<!-- Раздел Статистика -->
+
+<section class="page-section" id="page-statistics">
+
+  <div class="card">
+    <h2>Финансово обобщение</h2>
+
+<div class="period-filters">
+  <button type="button" class="period-button active" data-period="all">Всички</button>
+  <button type="button" class="period-button" data-period="week">Седмица</button>
+  <button type="button" class="period-button" data-period="month">Месец</button>
+  <button type="button" class="period-button" data-period="year">Година</button>
+</div>
+
+    <p>Преглед на твоите приходи и разходи.</p>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="card stats-card">
+      <h3>Общо приходи</h3>
+      <p id="stats-income">0,00 €</p>
+    </div>
+
+    <div class="card stats-card">
+      <h3>Общо разходи</h3>
+      <p id="stats-expense">0,00 €</p>
+    </div>
+
+    <div class="card stats-card">
+      <h3>Текущ баланс</h3>
+      <p id="stats-balance">0,00 €</p>
+    </div>
+
+  </div>
+
+ 
+<div class="card">
+  <h2>Приходи срещу разходи</h2>
+
+  <div class="stats-chart">
+
+    <div class="stats-row">
+      <div class="stats-label">
+        <span>Приходи</span>
+        <strong id="income-chart-value">0,00 €</strong>
+      </div>
+      <div class="stats-track">
+        <div id="income-bar" class="stats-bar income-bar"></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stats-label">
+        <span>Разходи</span>
+        <strong id="expense-chart-value">0,00 €</strong>
+      </div>
+      <div class="stats-track">
+        <div id="expense-bar" class="stats-bar expense-bar"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <h2>Разходи по категории</h2>
+  <div id="category-stats"></div>
+</div>
+
+</section>
+
+
+<!-- Раздел Настройки -->
+
+<section class="page-section" id="page-settings">
+  <div class="card">
+    <h2>Настройки</h2>
+    <p>Персонализирай външния вид на My Finance.</p>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Външен вид</h2>
+    <div class="card settings-card">
+  <h2>Валута</h2>
+  <p>Избери валутата, в която да се показват сумите.</p>
+
+  <div class="setting-row">
+    <div>
+      <strong>Евро (€)</strong>
+      <p>Показване на сумите в евро.</p>
+    </div>
+    <button type="button" class="currency-button" data-currency="EUR">
+      Евро
+    </button>
+  </div>
+
+  <div class="setting-row">
+    <div>
+      <strong>Американски долар ($)</strong>
+      <p>Показване на сумите в долари.</p>
+    </div>
+    <button type="button" class="currency-button" data-currency="USD">
+      Долар
+    </button>
+  </div>
+
+  <p id="currency-message" class="settings-message"></p>
+</div>
+    <p>Избери тема за приложението.</p>
+
+    <div class="setting-row">
+      <div>
+        <strong>Светла тема</strong>
+        <p>Светъл фон и бели карти.</p>
+      </div>
+      <button type="button" class="theme-button" data-theme="light">
+        Светла
+      </button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Тъмна тема</strong>
+        <p>Тъмен фон и тъмни карти.</p>
+      </div>
+      <button type="button" class="theme-button" data-theme="dark">
+        Тъмна
+      </button>
+    </div>
+
+    <p id="theme-message" class="settings-message"></p>
+  </div>
+</section>
+
 </main>
   
 <!-- Свързваме файла с логиката -->
@@ -125,6 +398,31 @@
     <button id="cancel-delete">Отказ</button>
   </div>
 </div> 
+<!-- Прозорец за профила -->
+<div class="modal" id="profile-modal">
+  <div class="modal-content">
+    <h2>Моят профил</h2>
+
+    <label for="profile-name-input">Твоето име</label>
+
+    <input
+      type="text"
+      id="profile-name-input"
+      placeholder="Въведи име"
+      maxlength="30"
+    >
+
+    <p id="profile-message" class="message"></p>
+
+    <button type="button" id="save-profile">
+      Запази
+    </button>
+
+    <button type="button" id="cancel-profile">
+      Отказ
+    </button>
+  </div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
